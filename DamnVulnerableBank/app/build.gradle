@@ -41,9 +41,11 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.2.0'
     implementation 'androidx.cardview:cardview:1.0.0'
     implementation 'com.google.android.material:material:1.1.0'
-    implementation 'com.hanks:passcodeview:0.1.2'
+    // com.hanks:passcodeview:0.1.2 was only on JCenter (shut down); same library from JitPack
+    implementation 'com.github.hanks-zyh:PasscodeView:master'
     implementation 'androidx.legacy:legacy-support-v4:1.0.0'
-    implementation 'com.android.volley:volley:1.1.1'
+    // volley 1.1.1 was only on JCenter (shut down); 1.2.1 is on Maven Central
+    implementation 'com.android.volley:volley:1.2.1'
 
 
 }
