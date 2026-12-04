@@ -45,12 +45,15 @@ jobs:
         with:
           distribution: temurin
           java-version: "11"
-          cache: gradle
+      # The repo's .gitignore excludes *.jar, so gradle-wrapper.jar was never committed and
+      # ./gradlew cannot start. Install the wrapper's Gradle version (6.1.1) directly instead.
+      - name: Set up Gradle 6.1.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "6.1.1"
       - name: Build the app bundle
         timeout-minutes: 30
-        run: |
-          chmod +x gradlew
-          ./gradlew :app:bundleDebug --no-daemon
+        run: gradle :app:bundleDebug --no-daemon
       - name: List built bundles
         run: find app/build/outputs -name "*.aab"
       - uses: actions/upload-artifact@v4
